@@ -1,0 +1,170 @@
+/* ===== Jardim Noturno ===== */
+:root {
+  --floresta: #172923;
+  --verde: #354B3C;
+  --lavanda: #A69AB9;
+  --prata: #D5D2C9;
+  --serifa: "Cormorant Garamond", Georgia, serif;
+  --mao: "Caveat", "Segoe Script", cursive;
+  /* grão de papel gerado em SVG, sem imagem externa */
+  --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .14 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--floresta) var(--grao);
+  color: var(--prata);
+  font: 500 1.25rem/1.55 var(--serifa);
+  overflow-x: hidden;
+}
+[hidden] { display: none !important; }
+
+h1, h2 { font-weight: 500; line-height: 1.1; text-wrap: balance; }
+h1 { font: 600 clamp(3.2rem, 14vw, 5.5rem)/1 var(--mao); margin-bottom: 1.2rem; }
+h2 { font-size: clamp(2rem, 8vw, 3rem); font-style: italic; margin-bottom: 1.4rem; }
+p { margin-bottom: 1rem; text-wrap: pretty; }
+
+.secao {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 2.1rem;
+  text-align: center;
+  overflow: hidden;
+}
+#quietinha, #central, #preciso { background: linear-gradient(transparent, rgba(53,75,60,.55) 20% 80%, transparent); }
+.conteudo, .papel { position: relative; z-index: 1; width: 100%; max-width: 34rem; }
+
+/* ----- céu e plantas ----- */
+.ceu { position: fixed; inset: 0; pointer-events: none; }
+.ceu i {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%;
+  background: var(--prata); opacity: .45;
+}
+.ceu i:nth-child(4n) { width: 3px; height: 3px; animation: piscar 5s ease-in-out infinite; }
+@keyframes piscar { 50% { opacity: .1; } }
+
+.ramo {
+  position: absolute; bottom: -10px; width: min(28vw, 190px); aspect-ratio: 1/2;
+  color: var(--lavanda); opacity: .5; pointer-events: none;
+  transform-origin: bottom; animation: balanco 9s ease-in-out infinite alternate;
+}
+.ramo-esq { left: -18px; --lado: 1; }
+.ramo-dir { right: -18px; --lado: -1; animation-delay: -4s; }
+@keyframes balanco {
+  from { transform: scaleX(var(--lado)) rotate(-1.5deg); }
+  to   { transform: scaleX(var(--lado)) rotate(2deg); }
+}
+.petalas { fill: var(--lavanda); fill-opacity: .55; stroke: var(--prata); stroke-width: .8; }
+.miolo { fill: var(--prata); }
+
+.lua { position: absolute; top: 1.5rem; right: 2.6rem; width: 62px; height: 62px; background: none; border: 0; cursor: pointer; }
+.lua svg { width: 100%; fill: var(--prata); filter: drop-shadow(0 0 12px rgba(213,210,201,.35)); }
+.recado-lua { position: absolute; top: 5.8rem; right: 2rem; font: 500 1.35rem var(--mao); color: var(--lavanda); max-width: 14rem; text-align: right; }
+
+/* ----- botões ----- */
+.botao, .opcoes button {
+  display: inline-block; cursor: pointer; text-decoration: none;
+  font: 600 1.4rem var(--mao);
+  border: 1px solid var(--lavanda); border-radius: 40px;
+  transition: background .25s, color .25s, transform .25s;
+}
+.botao { background: var(--lavanda); color: var(--floresta); padding: .55rem 1.8rem; margin-top: .6rem; }
+.botao:hover { transform: translateY(-2px); }
+.botao-escuro { background: var(--verde); border-color: var(--verde); color: var(--prata); }
+:focus-visible { outline: 2px solid var(--prata); outline-offset: 3px; }
+.dica { font: 500 1.1rem var(--mao); color: var(--lavanda); margin: 1.6rem auto 0; max-width: 19rem; }
+.legenda { font: 500 1.2rem var(--mao); color: var(--lavanda); margin-top: .8rem; }
+.voltar { background: none; border: 0; color: var(--lavanda); font: 500 1.25rem var(--mao); text-decoration: underline; cursor: pointer; }
+
+/* ----- papel envelhecido ----- */
+.papel {
+  background: var(--prata) var(--grao);
+  color: var(--floresta);
+  padding: 2.4rem 1.6rem;
+  border-radius: 4px 18px 5px 14px;
+  box-shadow: inset 0 0 45px rgba(53,75,60,.28), 0 18px 40px rgba(0,0,0,.35);
+}
+.papel .destaque { font: 600 1.7rem/1.25 var(--mao); margin-top: 1.4rem; }
+
+/* ----- 4ª dimensão ----- */
+#hipercubo { width: min(100%, 300px); aspect-ratio: 1; touch-action: pan-y; cursor: grab; }
+.medidor p { font-size: 1.15rem; margin: .7rem 0 0; animation: surgir .5s both; }
+.medidor p:last-child { color: var(--lavanda); }
+
+/* ----- central ----- */
+.opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: 1.5rem 0; }
+.opcoes button { background: transparent; color: var(--prata); padding: .7rem .6rem; line-height: 1.15; font-size: 1.3rem; }
+.opcoes button:hover { background: var(--verde); }
+.opcoes button[aria-pressed="true"] { background: var(--lavanda); color: var(--floresta); }
+.resposta {
+  background: var(--prata) var(--grao); color: var(--floresta);
+  border-radius: 14px 4px 16px 5px; padding: 1.4rem 1.2rem;
+  animation: surgir .45s both;
+}
+.resposta p { margin-bottom: .5rem; animation: surgir .4s both; }
+
+/* ----- flores ----- */
+.canteiro { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; }
+.canteiro button { width: 60px; height: 60px; background: none; border: 0; cursor: pointer; }
+.canteiro svg { width: 100%; height: 100%; transform: scale(.65); opacity: .7; transition: transform .7s cubic-bezier(.2,1.4,.4,1), opacity .5s; }
+.canteiro .aberta svg { transform: scale(1) rotate(36deg); opacity: 1; }
+.detalhe { font: 500 1.6rem/1.3 var(--mao); min-height: 4.2rem; margin-top: 1rem; }
+
+/* ----- envelope ----- */
+.envelope { background: none; border: 0; cursor: pointer; color: var(--prata); font: 600 1.4rem var(--mao); }
+.envelope svg { display: block; width: min(70vw, 260px); aspect-ratio: 220/140; fill: var(--verde); stroke: var(--lavanda); stroke-width: 1.5; margin-bottom: .5rem; }
+.envelope .aba { fill: none; }
+.carta { animation: surgir .7s both; }
+
+/* ----- final ----- */
+.final p { font-size: clamp(1.4rem, 5.6vw, 1.75rem); margin-bottom: 1.6rem; }
+.final .assinatura { font-size: clamp(3.5rem, 17vw, 5.5rem); }
+.assinatura { font-family: var(--mao); font-weight: 600; line-height: 1.1; }
+
+/* ----- estrelinhas escondidas ----- */
+.segredo { position: absolute; z-index: 2; width: 40px; height: 40px; padding: 10px; background: none; border: 0; cursor: pointer; }
+.segredo svg { width: 100%; height: 100%; fill: var(--lavanda); animation: piscar 4s ease-in-out infinite; }
+.segredo.achada { pointer-events: none; }
+.segredo.achada svg { fill: var(--prata); animation: none; transform: scale(1.6); transition: transform .4s; }
+.aviso {
+  position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+  z-index: 20; background: var(--prata); color: var(--floresta);
+  padding: .4rem 1.2rem; border-radius: 30px; font: 600 1.2rem var(--mao); white-space: nowrap;
+}
+.aviso:empty { display: none; }
+
+/* ----- telas por cima ----- */
+.quieto {
+  position: fixed; inset: 0; z-index: 30; overflow-y: auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1.6rem; text-align: center; background: rgba(16,30,25,.98);
+  animation: surgir .8s both;
+}
+.flor-respira { width: 150px; height: 150px; margin-bottom: 2rem; animation: respirar 9s ease-in-out infinite; }
+@keyframes respirar { 0%,100% { transform: scale(.75); opacity: .6; } 45% { transform: scale(1.1); opacity: 1; } }
+body.travado { overflow: hidden; }
+
+/* ----- navegação ----- */
+.trilha { position: fixed; z-index: 10; right: .35rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; }
+.trilha a { position: relative; width: 24px; height: 24px; display: grid; place-items: center; }
+.trilha a::after { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--lavanda); }
+.trilha a.ativa::after { background: var(--lavanda); transform: scale(1.3); }
+.trilha span { position: absolute; right: 28px; white-space: nowrap; font: 500 1.1rem var(--mao); background: var(--verde); color: var(--prata); padding: 0 .6rem; border-radius: 10px; opacity: 0; pointer-events: none; }
+.trilha a:hover span, .trilha a:focus-visible span { opacity: 1; }
+
+/* ----- animação de entrada (só se o JS carregar) ----- */
+.js .aparece { opacity: 0; transform: translateY(24px); transition: opacity .9s, transform .9s; }
+.js .aparece.visivel { opacity: 1; transform: none; }
+@keyframes surgir { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 380px) { body { font-size: 1.15rem; } .opcoes { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

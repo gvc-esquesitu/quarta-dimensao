@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#172923">
+  <title>pra vc, minha gata</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23172923'/%3E%3Cpath d='M20 6a11 11 0 1 0 6 17A9 9 0 0 1 20 6z' fill='%23D5D2C9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Desenhos reaproveitados pela página (flor, ramo, estrela) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="flor" viewBox="-30 -30 60 60">
+      <g class="petalas">
+        <path d="M0-3C-10-10-9-25 0-27 9-25 10-10 0-3z"/>
+        <path d="M0-3C-10-10-9-25 0-27 9-25 10-10 0-3z" transform="rotate(72)"/>
+        <path d="M0-3C-10-10-9-25 0-27 9-25 10-10 0-3z" transform="rotate(144)"/>
+        <path d="M0-3C-10-10-9-25 0-27 9-25 10-10 0-3z" transform="rotate(216)"/>
+        <path d="M0-3C-10-10-9-25 0-27 9-25 10-10 0-3z" transform="rotate(288)"/>
+      </g>
+      <circle r="4" class="miolo"/>
+    </symbol>
+    <symbol id="ramo" viewBox="0 0 160 320">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <path d="M20 320C30 250 80 220 74 150S96 50 130 12"/>
+        <path d="M44 254C20 246 8 224 8 204c24 4 38 22 36 50zM44 254L18 216"/>
+        <path d="M70 212c28-2 48-20 54-44-28 0-50 16-54 44zm0 0l38-32"/>
+        <path d="M74 142C46 138 30 118 28 94c28 4 46 22 46 48zm0 0L42 108"/>
+        <path d="M90 82c26 0 46-14 54-36-28-2-48 12-54 36zm0 0l36-24"/>
+        <path d="M76 176c-20-4-34 2-42 12"/>
+      </g>
+      <use href="#flor" x="112" y="-6" width="40" height="40"/>
+      <use href="#flor" x="18" y="172" width="30" height="30"/>
+    </symbol>
+    <symbol id="estrela" viewBox="-12 -12 24 24">
+      <path d="M0-11C1.5-3 3-1.5 11 0 3 1.5 1.5 3 0 11-1.5 3-3 1.5-11 0-3-1.5-1.5-3 0-11z"/>
+    </symbol>
+  </svg>
+
+  <div class="ceu" id="ceu" aria-hidden="true"></div>
+
+  <nav class="trilha" aria-label="seções do jardim">
+    <a href="#recepcao"><span>começo</span></a>
+    <a href="#dimensao"><span>4ª dimensão</span></a>
+    <a href="#quietinha"><span>ficar quietinha</span></a>
+    <a href="#central"><span>central</span></a>
+    <a href="#incrivel"><span>vc</span></a>
+    <a href="#preciso"><span>se precisar</span></a>
+    <a href="#final"><span>fim</span></a>
+  </nav>
+
+  <main>
+
+    <!-- 1. RECEPÇÃO -->
+    <section id="recepcao" class="secao recepcao">
+      <svg class="ramo ramo-esq" aria-hidden="true"><use href="#ramo"/></svg>
+      <svg class="ramo ramo-dir" aria-hidden="true"><use href="#ramo"/></svg>
+
+      <button class="lua" id="lua" aria-label="lua">
+        <svg viewBox="0 0 100 100"><path d="M62 8a43 43 0 1 0 30 66A36 36 0 0 1 62 8z"/></svg>
+      </button>
+      <p class="recado-lua" id="recado-lua" aria-live="polite"></p>
+
+      <div class="conteudo">
+        <h1>oi, minha gata</h1>
+        <p>não sei se vc ta com vontade de conversar, se seu dia foi bom ou se só quer ficar quietinha um pouco</p>
+        <p>mas queria te deixar uma coisinha aqui</p>
+        <a class="botao" href="#dimensao">ver a coisinha</a>
+        <p class="dica">tem 3 estrelinhas lilás maiores escondidas pelo site. se achar todas, ganha um bilhete</p>
+      </div>
+    </section>
+
+    <!-- 2. QUARTA DIMENSÃO -->
+    <section id="dimensao" class="secao">
+      <button class="segredo" style="top:9%;right:9%" aria-label="estrelinha escondida"><svg><use href="#estrela"/></svg></button>
+      <div class="conteudo aparece">
+        <h2>um amor em outra dimensão</h2>
+        <p>cara, eu tentei explicar o quanto eu te amo. serio</p>
+        <p>só q não cabe em frase, não cabe em desenho, e pelo visto nem em 3D</p>
+        <canvas id="hipercubo" width="600" height="600" role="img" aria-label="um cubo de quatro dimensões girando"></canvas>
+        <p class="legenda">isso ai é um hipercubo, a sombra de uma coisa em 4D. pode girar com o dedo</p>
+        <button class="botao" id="medir">tentar medir o amor</button>
+        <div class="medidor" id="medidor" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. NÃO PRECISA ESTAR BEM -->
+    <section id="quietinha" class="secao">
+      <div class="papel aparece">
+        <h2>vc não precisa estar bem o tempo todo</h2>
+        <p>tem dia q vc não ta muito pra conversa, e ta tudo certo. não significa q aconteceu alguma coisa entre a gente</p>
+        <p>não precisa fingir animação, puxar assunto, nem se esforçar pra me fazer companhia. vc não me deve isso</p>
+        <p>eu gosto MUITO de conversar com vc, nss, demais. mas não quero q vire obrigação. quero q vc fique bem, mesmo q esse bem seja quietinha no seu canto</p>
+        <p class="destaque">pode ter seu espaço. eu te amo do mesmo tanto, com ou sem mensagem</p>
+        <button class="botao botao-escuro" id="silencio">só quero ficar quietinha</button>
+      </div>
+    </section>
+
+    <!-- 4. CENTRAL -->
+    <section id="central" class="secao">
+      <button class="segredo" style="bottom:5%;left:7%" aria-label="estrelinha escondida"><svg><use href="#estrela"/></svg></button>
+      <div class="conteudo aparece">
+        <h2>central de atendimento do namorado</h2>
+        <p>funciona 24h (menos quando eu to dormindo kskks, mas ai eu respondo qnd acordar)</p>
+        <div class="opcoes" id="opcoes">
+          <button data-pedido="saudade">to com saudade</button>
+          <button data-pedido="abraco">quero um abraço</button>
+          <button data-pedido="carinho">preciso de carinho</button>
+          <button data-pedido="comida">quero comer alguma coisa</button>
+          <button data-pedido="contar">quero te contar algo</button>
+          <button data-pedido="preciso">preciso de vc</button>
+        </div>
+        <div class="resposta" id="resposta" aria-live="polite" hidden>
+          <div id="resposta-texto"></div>
+          <a class="botao botao-escuro" id="resposta-enviar" target="_blank" rel="noopener">mandar isso pra ele</a>
+        </div>
+        <p class="legenda">nada é enviado sozinho. ele só fica sabendo se vc quiser mandar</p>
+      </div>
+    </section>
+
+    <!-- 5. A GAROTA MAIS INCRÍVEL -->
+    <section id="incrivel" class="secao">
+      <div class="conteudo aparece">
+        <h2>a garota mais incrível do universo</h2>
+        <p>e n adianta discutir, ja pesquisei (olhei pra vc)</p>
+        <p>vc é linda, linda de um jeito q as vezes eu fico meio bobo olhando. mas não é só isso, nem de longe</p>
+        <p>é quem vc é. é o seu jeito, são as coisinhas pequenas q talvez vc nem perceba q faz, e eu fico aqui todo apaixonado por cada uma</p>
+        <p class="legenda">toca nas flores</p>
+        <div class="canteiro" id="canteiro"></div>
+        <p class="detalhe" id="detalhe" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 6. CASO PRECISE DE MIM -->
+    <section id="preciso" class="secao">
+      <div class="conteudo aparece">
+        <h2>caso precise de mim</h2>
+        <button class="envelope" id="envelope" aria-expanded="false" aria-controls="carta">
+          <svg viewBox="0 0 220 140" aria-hidden="true">
+            <rect x="2" y="2" width="216" height="136" rx="6"/>
+            <path class="aba" d="M2 6l108 76L218 6"/>
+            <path d="M2 136l80-70M218 136l-80-70"/>
+            <use href="#flor" x="92" y="62" width="36" height="36"/>
+          </svg>
+          <span>abrir</span>
+        </button>
+        <div class="papel carta" id="carta" hidden>
+          <p>pode me mandar mensagem quando quiser</p>
+          <p>pra conversar, desabafar, reclamar de alguem, mandar um meme, ou só pq quer companhia sem falar muita coisa. não precisa de motivo bom</p>
+          <p>e se quiser um chocolate, uma coisinha pra comer, uma lembrancinha, qualquer coisa, fala cmg tbm. eu n tenho muito dinheiro, vc sabe, mas vou tentar dar um jeito. meu carinho por vc não vem com etiqueta de preço</p>
+          <p>e se não quiser mandar nada, ta tudo bem tbm. eu continuo aqui</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FINAL -->
+    <section id="final" class="secao final">
+      <button class="segredo" style="top:12%;left:12%" aria-label="estrelinha escondida"><svg><use href="#estrela"/></svg></button>
+      <svg class="ramo ramo-esq" aria-hidden="true"><use href="#ramo"/></svg>
+      <svg class="ramo ramo-dir" aria-hidden="true"><use href="#ramo"/></svg>
+      <div class="conteudo aparece">
+        <p>não precisa responder esse site, nem agradecer, nem fazer nada</p>
+        <p>só queria que vc soubesse que é muito amada, minha gata</p>
+        <p>e que existe um idiota por aí que te escolheria em qualquer dimensão do universo</p>
+        <p class="assinatura">eu amo vc</p>
+        <a class="voltar" href="#recepcao">voltar pro começo</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modo quietinha: tela calma, sem nada pedindo atenção -->
+  <div class="quieto" id="quieto" role="dialog" aria-modal="true" aria-label="modo quietinha" hidden>
+    <svg class="flor-respira" aria-hidden="true"><use href="#flor"/></svg>
+    <p>ta bom. fica ai o tempo q quiser</p>
+    <p class="legenda">n precisa falar nada</p>
+    <button class="voltar" id="sair-quieto">voltar</button>
+  </div>
+
+  <!-- Bilhete das 3 estrelinhas -->
+  <div class="quieto" id="bilhete" role="dialog" aria-modal="true" aria-label="bilhete secreto" hidden>
+    <div class="papel">
+      <p>vc achou as três!! sabia q vc ia fuçar tudo kskks</p>
+      <p>bilhete secreto: vale um abraço bem demorado + um chocolate (o chocolate depende do orçamento, o abraço é ilimitado)</p>
+      <p class="assinatura">seu namorado</p>
+      <button class="botao botao-escuro" id="fechar-bilhete">guardar bilhete</button>
+    </div>
+  </div>
+
+  <p class="aviso" id="aviso" role="status"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
